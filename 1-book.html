@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - كتابك الإلكتروني</title>
+    <link rel="stylesheet" href="1-book.css"> 
+</head>
+<body>
+
+    <!-- الجانب الأيمن الفني -->
+    <div class="brand-side">
+        <h1>كتابك الإلكتروني</h1>
+        <p>بوابتك الشخصية نحو آلاف الكتب، الروايات، والمصادر المعرفية في مكان واحد.</p>
+    </div>
+
+    <!-- الجانب الأيسر الخاص بالبيانات -->
+    <div class="form-side">
+        <div class="form-header">
+            <h2>مرحباً بك مجدداً 👋</h2>
+            <p>سجل دخولك لتستكمل رحلة القراءة اليوم.</p>
+        </div>
+
+        <form id="accessForm">
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="userEmail" placeholder="name@company.com" required>
+                <div class="error-txt" id="mailErr">يرجى كتابة بريد إلكتروني صحيح</div>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="userPass" placeholder="••••••••" required>
+                <div class="error-txt" id="passErr">كلمة المرور يجب أن تتكون من 6 خانات أو أكثر</div>
+            </div>
+
+            <div class="options-bar">
+                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                    <input type="checkbox"> تذكرني دائماً
+                </label>
+                <a href="#">نسيت كلمة السر؟</a>
+            </div>
+<a href="book.html"> <button type="" class="submit-btn">تسجيل الدخول</button></a>
+        </form>
+
+        <div class="footer-link">
+            عضو جديد؟ <a href="book.html">أنشئ حسابك الآن</a>
+        </div>
+    </div>
+
+    <!-- <script>
+        document.getElementById('accessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('userEmail');
+            const pass = document.getElementById('userPass');
+            const mailErr = document.getElementById('mailErr');
+            const passErr = document.getElementById('passErr');
+            
+            let status = true;
+
+            // فحص الإيميل
+            if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                mailErr.style.display = 'block';
+                email.style.borderColor = '#e74c3c';
+                status = false;
+            } else {
+                mailErr.style.display = 'none';
+                email.style.borderColor = '#e2e8f0';
+            }
+
+            // فحص كلمة السر
+            if(pass.value.length < 6) {
+                passErr.style.display = 'block';
+                pass.style.borderColor = '#e74c3c';
+                status = false;
+            } else {
+                passErr.style.display = 'none';
+                pass.style.borderColor = '#e2e8f0';
+            }
+
+            if(status) {
+                alert('رائع! تم التحقق بنجاح وجاري نقلك للمكتبة...');
+            }
+        });
+    </script> -->
+</body>
+</html>

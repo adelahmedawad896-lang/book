@@ -1,0 +1,17 @@
+.btn-payments {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-left: 5px;
+    transition: 0.2s;
+    font-weight: 600;
+}
+
+.btn-payments:hover {
+    background-color: #0284c7;
+    color: white;
+}

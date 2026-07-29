@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري التحميل... | كتابك الإلكتروني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="4-book.css">
+</head>
+<body data-theme="dark">
+
+    <div class="loader-container">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-book-open"></i> كتابك الإلكتروني
+        </a>
+
+        <div class="icon-box">
+            <i class="fa-solid fa-file-arrow-down download-icon"></i>
+        </div>
+
+        <h1>أهلاً بك في مكتبتك الرقمية</h1>
+        <p>جاري تحضير المكتبة الشاملة ونقلك إليها خلال لحظات...</p>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="countdown-text">
+            سيتم توجيهك تلقائياً خلال <span id="timer">5</span> ثوانٍ
+        </div>
+
+        <a href="index.html" class="btn-manual">
+            <i class="fa-solid fa-arrow-right"></i> الانقال إلى المكتبة فوراً
+        </a>
+    </div>
+
+    <script>
+        let timeLeft = 5; // عدد الثواني قبل التحويل
+        const totalTime = timeLeft;
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progressBar');
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            // تحديث شريط التقدم
+            const percentage = ((totalTime - timeLeft) / totalTime) * 100;
+            progressBar.style.width = percentage + '%';
+
+            // عند انتهاء الوقت -> الانتقال لصفحة الموقع
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'index.html'; // اسم ملف موقعك الرئيسية
+            }
+        }, 1000);
+        
+    </script>
+</body>
+</html>

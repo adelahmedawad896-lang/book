@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الأطفال|كتابك الالكتروني📚✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #A06CD5;
+            --dark: #2D3142;
+            --bg: #F4F7F6;
+            --footer-bg: #1A252C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar Design */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+        }
+
+        /* تصميم الأزرار في الناف بار */
+        .nav-btn {
+            padding: 9px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* زر الرئيسية */
+        .home-btn {
+            background: #F0F4F8;
+            color: var(--dark);
+            border: 1px solid #CBD5E0;
+        }
+
+        .home-btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* زر الأطفال الخاص */
+        .kids-btn {
+            background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .kids-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        header {
+            background: linear-gradient(135deg, #FF6B6B, #A06CD5);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            flex: 1;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 2rem auto;
+            max-width: 900px;
+            padding: 0 1rem;
+        }
+
+        .search-bar {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            outline: none;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            border-color: var(--purple);
+            box-shadow: 0 4px 15px rgba(160, 108, 213, 0.3);
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #E0E0E0;
+            color: var(--dark);
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem 3rem 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #EFEFEF;
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .book-icon {
+            font-size: 4.5rem;
+            background: #F8F9FA;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .book-tag {
+            display: inline-block;
+            background: #E8F8F5;
+            color: #1ABC9C;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .read-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+            width: 100%;
+        }
+
+        .read-btn:hover {
+            background: #FF5252;
+        }
+
+        /* Modal Design */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #AAA;
+        }
+
+        .close-btn:hover { color: var(--dark); }
+
+        .interactive-box {
+            background: #FFF9E6;
+            border: 2px dashed #FFE066;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 15px;
+            text-align: right;
+        }
+
+        .interactive-box h4 {
+            color: #D4AC0D;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .quiz-btn {
+            background: white;
+            border: 1px solid #CBD5E0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            background: #EDF2F7;
+        }
+
+        .input-challenge {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .input-challenge input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* Footer Professional Design */
+        footer {
+            background-color: var(--footer-bg);
+            color: #E2E8F0;
+            padding: 3rem 1rem 1.5rem 1rem;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-col h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            margin-top: 5px;
+            border-radius: 2px;
+        }
+
+        .footer-col p {
+            line-height: 1.7;
+            font-size: 0.95rem;
+            color: #A0AEC0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #A0AEC0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #A0AEC0;
+        }
+
+        .developer-badge {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.15);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <span>📚</span> مكتبتك الالكترونيه
+        </a>
+        <ul class="navbar-menu">
+            <li>
+                <a href="index.html" class="nav-btn home-btn">
+                    <i class="fas fa-house"></i> الرئيسية
+                </a>
+            </li>
+            <li>
+                <a href="greed.html" class="nav-btn kids-btn">
+                    <i class="fas fa-child"></i> الأطفال 🎈
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>عالم كتب الأطفال التفاعلي 📚✨</h1>
+        <p>اقرأ، تفاعل، شارك في التحديات، واجمع المعرفة!</p>
+    </header>
+
+    <div class="main-container">
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-bar" placeholder="🔍 ابحث عن اسم كتاب أو كلمة...">
+            <button class="filter-btn active" onclick="filterCategory('الكل', event)">الكل 🎨</button>
+            <button class="filter-btn" onclick="filterCategory('حيوانات', event)">حيوانات 🦁</button>
+            <button class="filter-btn" onclick="filterCategory('مغامرات', event)">مغامرات 🚀</button>
+            <button class="filter-btn" onclick="filterCategory('تعليمي', event)">تعليمي 🧩</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <div class="modal" id="bookModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <div id="modalIcon" style="font-size: 4.5rem;"></div>
+            <h2 id="modalTitle" style="margin-top: 10px; color: var(--dark);"></h2>
+            <p id="modalStory" style="margin: 15px 0; color: #555; line-height: 1.6;"></p>
+            
+            <div class="interactive-box">
+                <h4>🎯 التحدي التفاعلي:</h4>
+                <div id="interactiveContent"></div>
+                <div id="feedback" class="feedback-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>عن المكتبة ✨</h3>
+                <p>منصة تفاعلية مخصصة للأطفال تجمع بين متعة القراءة والتعلم التفاعلي من خلال قصص ممتعة وتحديات ذكية تثري خيال الطفل.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>أقسام الكتب 📚</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="filterCategory('حيوانات', event); return false;">قصص الحيوانات 🦁</a></li>
+                    <li><a href="#" onclick="filterCategory('مغامرات', event); return false;">مغامرات الفضاء والفنتازيا 🚀</a></li>
+                    <li><a href="#" onclick="filterCategory('تعليمي', event); return false;">الكتب التعليمية والتفاعلية 🧩</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>تواصل معنا 🌐</h3>
+                <p>تابعنا على شبكات التواصل الاجتماعي للحصول على أحدث القصص والتحديثات التفاعلية.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>©  جميع الحقوق محفوظة | تم التطوير بواسطة البرمجي <span class="developer-badge">حمزة عادل عوض</span> ❤️ 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        const books = [
+            { id: 1, title: "الأسد الشجاع", category: "حيوانات", icon: "🦁", story: "قصة عن الأسد سيمبا الذي تعلم كيف يحمي أصدقاءه في الغابة بالعدل والحكمة.", type: "action", challenge: "قم بتقليد زئير الأسد القوي 3 مرات متتالية!" },
+            { id: 2, title: "رحلة إلى القمر", category: "مغامرات", icon: "🚀", story: "سافر رامي في انطلاق فضائي واكتشف أسرار النجوم والمجموعات الشمسية.", type: "quiz", challenge: "ما هو أقرب جِرم سماوي للأرض في الليل؟", options: ["الشمس", "القمر", "كوكب المريخ"], answer: 1 },
+            { id: 3, title: "عالم الأشكال", category: "تعليمي", icon: "🔺", story: "رحلة شيقة للتعرف على الدائرة والمربع والمثلث في كل ما يحيط بنا.", type: "input", challenge: "كم عددا أضلاع المربع؟ (أدخل الرقم)", answer: "4" },
+            { id: 4, title: "السباق السريع", category: "حيوانات", icon: "🐢", story: "القصة الشهيرة بين الأرنب والسلحفاة والتي تظهر أهمية الإصرار والعمل الجاد.", type: "action", challenge: "تحرك ببطء شديد في مكانك كأنك سلحفاة لمدة 10 ثوانٍ!" },
+            { id: 5, title: "البحار الجريء", category: "مغامرات", icon: "⛵", story: "أبحر يوسف عبر أمواج البحر الملونة بحثاً عن خريطة الكنز القديمة.", type: "quiz", challenge: "ما الذي يستخدمه البحار لمعرفة الاتجاهات؟", options: ["البوصلة", "الساعة", "النظارة"], answer: 0 },
+            { id: 6, title: "مملكة الأرقام", category: "تعليمي", icon: "🔢", story: "طريقة سحرية وممتعة لتعلم الجمع والضرب مع أرقام مرحة.", type: "input", challenge: "احسب النتيجة: 7 + 5 = ؟", answer: "12" },
+            { id: 7, title: "الفيل الرسام", category: "حيوانات", icon: "🐘", story: "فيل صغير موهوب يستخدم خرطومه ليرسم أجمل اللوحات في الغابة.", type: "quiz", challenge: "أي لون نتحصل عليه عند خلط الأحمر مع الأصفر؟", options: ["أخضر", "برتقالي", "بنفسجي"], answer: 1 },
+            { id: 8, title: "الشجرة السحرية", category: "مغامرات", icon: "🌴", story: "اكتشف سامي وسارة شجرة تحقق الأمنيات للطفل الذي يبتسم للآخرين.", type: "action", challenge: "ابتسم ابتسامة عريضة جداً وقل شيئاً لطيفاً لمن حولك!" },
+            { id: 9, title: "رحلة الحروف", category: "تعليمي", icon: "🔤", story: "مغامرة الحروف العربية ومساعدتها لتكوين كلمات جديدة ومفيدة.", type: "input", challenge: "اكتب كلمة تبدأ بحرف 'أ':", validator: (val) => val.trim().startsWith("أ") || val.trim().startsWith("ا") },
+            { id: 10, title: "القرد السريع", category: "حيوانات", icon: "🐒", story: "موزو قرد محب للمرح يقفز بين الأشجار ليجمع الفواكه الطازجة.", type: "action", challenge: "اقفز في مكانك 5 قفزات خفيفة وممتعة!" },
+            { id: 11, title: "سر الأهرامات", category: "مغامرات", icon: "🗿", story: "استكشاف ممتع للآثار القديمة وكتابات الفرعونية الجذابة.", type: "quiz", challenge: "في أي دولة تقع الأهرامات الثلاثة الشهيرة؟", options: ["مصر", "السعودية", "المغرب"], answer: 0 },
+            { id: 12, title: "فصول السنة", category: "تعليمي", icon: "🍂", story: "كيف تتغير الطبيعة والأشجار بين الصيف والشتاء والربيع والخريف.", type: "quiz", challenge: "في أي فصل تتساقط أوراق الأشجار؟", options: ["الربيع", "الخريف", "الصيف"], answer: 1 },
+            { id: 13, title: "الدلفين اللطيف", category: "حيوانات", icon: "🐬", story: "دلفين ذكي يحب اللعب مع الأطفال وتقديم المساعدة لأسماك البحر.", type: "action", challenge: "حرك يديك كأنك تسبح في الماء بخفة!" },
+            { id: 14, title: "البطل الصغير", category: "مغامرات", icon: "🦸‍♂️", story: "قصة عن طفل يكتشف أن المساعدة والتعاون هما القوة الخارقة الحقيقية.", type: "input", challenge: "اكتب عملاً طيباً يمكنك القيام به اليوم:", validator: (val) => val.trim().length > 2 },
+            { id: 15, title: "صديقنا الوقت", category: "تعليمي", icon: "⏰", story: "تعلم تنظيم الوقت بين اللعب، الدراسة، والنوم الكافي.", type: "input", challenge: "كم ساعة يوجد في اليوم الواحد؟", answer: "24" },
+            { id: 16, title: "البومة الحكيمة", category: "حيوانات", icon: "🦉", story: "بومة تصغي لمشاكل حيوانات الغابة وتقديم نصائح مفيدة دائماً.", type: "action", challenge: "غمّض عينيك وتنفس ببطء وعمق 3 مرات!" }
+        ];
+
+        let currentCategory = 'الكل';
+        const booksGrid = document.getElementById('booksGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderBooks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            booksGrid.innerHTML = '';
+
+            const filtered = books.filter(book => {
+                const matchesCategory = (currentCategory === 'الكل') || (book.category === currentCategory);
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm) || book.story.toLowerCase().includes(searchTerm);
+                return matchesCategory && matchesSearch;
+            });
+
+            filtered.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="book-icon">${book.icon}</div>
+                        <h3 class="book-title">${book.title}</h3>
+                        <span class="book-tag">${book.category}</span>
+                    </div>
+                    <button class="read-btn" onclick="openBook(${book.id})">افتح الكتاب 📖</button>
+                `;
+                booksGrid.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat, event) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const activeBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.innerText.includes(cat));
+            if(activeBtn) activeBtn.classList.add('active');
+
+            renderBooks();
+        }
+
+        searchInput.addEventListener('input', renderBooks);
+
+        function openBook(id) {
+            const book = books.find(b => b.id === id);
+            document.getElementById('modalIcon').innerText = book.icon;
+            document.getElementById('modalTitle').innerText = book.title;
+            document.getElementById('modalStory').innerText = book.story;
+            
+            const interactiveContent = document.getElementById('interactiveContent');
+            const feedback = document.getElementById('feedback');
+            feedback.innerText = '';
+            interactiveContent.innerHTML = '';
+
+            if (book.type === 'action') {
+                interactiveContent.innerHTML = `
+                    <p style="margin-bottom:12px;">${book.challenge}</p>
+                    <button class="read-btn" onclick="showFeedback('أنت رائع ومبدع جدًا! 🎉', true)">تم بنجاح! ✨</button>
+                `;
+            } else if (book.type === 'quiz') {
+                let optionsHTML = `<p style="margin-bottom:8px;">${book.challenge}</p><div class="quiz-options">`;
+                book.options.forEach((opt, idx) => {
+                    optionsHTML += `<button class="quiz-btn" onclick="checkQuiz(${idx}, ${book.answer})">${opt}</button>`;
+                });
+                optionsHTML += `</div>`;
+                interactiveContent.innerHTML = optionsHTML;
+            } else if (book.type === 'input') {
+                interactiveContent.innerHTML = `
+                    <p style="margin-bottom:8px;">${book.challenge}</p>
+                    <div class="input-challenge">
+                        <input type="text" id="userInput" placeholder="إجابتك هنا...">
+                        <button class="read-btn" style="width:auto;" onclick="checkInput(${book.id})">تحقق</button>
+                    </div>
+                `;
+            }
+
+            document.getElementById('bookModal').style.display = 'flex';
+        }
+
+        function checkQuiz(selected, correct) {
+            if (selected === correct) {
+                showFeedback('إجابة صحيحة! أحسنت يا بطل 👏🌟', true);
+            } else {
+                showFeedback('حاول مرة أخرى! أنت قريب من الإجابة الصحيحة 👍', false);
+            }
+        }
+
+        function checkInput(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const val = document.getElementById('userInput').value;
+            
+            let isCorrect = false;
+            if (book.validator) {
+                isCorrect = book.validator(val);
+            } else if (book.answer) {
+                isCorrect = (val.trim() === book.answer);
+            }
+
+            if (isCorrect) {
+                showFeedback('ممتاز! إجابة رائعة وتفكير ذكي 🎉', true);
+            } else {
+                showFeedback('فكر مجدداً ثم حاول مرة أخرى! 💪', false);
+            }
+        }
+
+        function showFeedback(msg, isSuccess) {
+            const feedback = document.getElementById('feedback');
+            feedback.innerText = msg;
+            feedback.style.color = isSuccess ? '#27AE60' : '#E74C3C';
+        }
+
+        function closeModal() {
+            document.getElementById('bookModal').style.display = 'none';
+        }
+
+        renderBooks();
+    </script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتابك الإلكتروني | مكتبة شاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-book-open"></i> كتابك الإلكتروني
+            
+            </a>
+
+<ul class="nav-links">
+ 
+   
+        </a>
+    </li>
+</ul>
+            
+            <ul class="nav-links">
+    <li><a href="#" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a></li>
+    <li><a href="#authors"><i class="fa-solid fa-user-pen"></i> نخبة المؤلفين</a></li>
+    <li><a href="#categories"><i class="fa-solid fa-list-ul"></i> الأقسام</a></li>
+    <li><a href="#booksGrid"><i class="fa-solid fa-fire"></i> المكتبة الكاملة</a></li>
+    <li><a href="greed.html" class="nav-kids-btn"><i class="fa-solid fa-child-reaching"></i> الأطفال</a></li>
+</ul>
+
+            <div class="nav-actions">
+                <button class="btn-theme" id="themeToggle" title="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="1-book.html">
+                    <button class="btn-login" onclick="alert('مرحباً بك! جميع الكتب متاحة للقراءة والتحميل مجاناً.')">
+                        <i class="fa-solid fa-user"></i> دخول
+                    </button>
+                </a> 
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>أكبر مكتبة رقمية مجانية شاملة</h1>
+            <p>ابحث عن كتابك واقرأه مباشرة بصيغة PDF بنقرة واحدة</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="ابحث باسم الكتاب أو المؤلف واضغط Enter..." onkeyup="handleKeyPress(event)">
+                <button onclick="executeSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="authors-section" id="authors">
+        <div class="main-container" style="margin-bottom: 2rem;">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-user-pen"></i> نخبة الكُتّاب والمؤلفين</h2>
+                <span class="book-count-badge">أشهر الأقلام</span>
+            </div>
+
+            <div class="authors-grid">
+                <div class="author-card">
+                    <div class="author-avatar-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Uyt8sw9XUGhBPbwfSW42BlYhCeOpGPMzpLHhjit7RRrcS58oEYI65wY0-1NC3A9Pm4OTvY7-OXwSi4qCaqpttCdLUel-F-asTrDXnmj9&s=10" alt="رضوى عاشور" class="author-img">
+                    </div>
+                    <h3 class="author-name">رضوى عاشور</h3>
+                    <span class="author-title">روائية وأكاديمية مصرية</span>
+                    <p class="author-bio">تميزت بأسلوبها الأدبي الراقي والعميق في أخذ القارئ عبر محطات تاريخية متميزة كالأندلس ومصر.</p>
+                    <div class="author-footer">
+                        <span class="author-stat"><i class="fa-solid fa-book-open"></i> 8 كتب</span>
+                        <span class="author-stat rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+ 
+
+                <div class="author-card">
+                    <div class="author-avatar-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4FRA6_SKpwnQcWMMJByI_dTQhHkY9ajYNFoCjxKgIeuCb6dpYLKUEHBxbMyhFjhwFDrcDKRbg_3gSOYazoqrDSuXJegW7uPWQ1MQHtkC50A&s=10" alt="نجيب محفوظ" class="author-img">
+                    </div>
+                    <h3 class="author-name">نجيب محفوظ</h3>
+                    <span class="author-title">أديب حائز على جائزة نوبل</span>
+                    <p class="author-bio">أحد راد الفن الروائي العربي الحاصل على نوبل، جسّد الحارة المصرية والواقع الإنساني بأبهى صورة.</p>
+                    <div class="author-footer">
+                        <span class="author-stat"><i class="fa-solid fa-book-open"></i> 30 كتاباً</span>
+                        <span class="author-stat rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <div class="author-avatar-wrapper">
+                        <img src="data:image/jpeg;base64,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" alt="روبرت مارتن" class="author-img">
+                    </div>
+                    <h3 class="author-name">روبرت مارتن (Uncle Bob)</h3>
+                    <span class="author-title">خبير وهندسي برمجيات</span>
+                    <p class="author-bio">أحد أهم الأعلام العالميّين في هندسة البرمجيات ومبتكر مبادئ الكود النظيف والتصميم البرمجي الحديث.</p>
+                    <div class="author-footer">
+                        <span class="author-stat"><i class="fa-solid fa-book-open"></i> 6 كتب</span>
+                        <span class="author-stat rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+
+                <div class="author-card">
+                    <div class="author-avatar-wrapper">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/James_Clear_in_2010.jpg/250px-James_Clear_in_2010.jpg" alt="جيمس كلير" class="author-img">
+                    </div>
+                    <h3 class="author-name">جيمس كلير</h3>
+                    <span class="author-title">كاتب وباحث في علم العادات</span>
+                    <p class="author-bio">مؤلف كتاب "العادات الذرية" الشهير عالمياً والمتخصص في كيفية إحداث تغييرات صغيرة لتأثيرات حاسمة.</p>
+                    <div class="author-footer">
+                        <span class="author-stat"><i class="fa-solid fa-book-open"></i> 3 كتب</span>
+                        <span class="author-stat rating"><i class="fa-solid fa-star"></i> 5.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="main-container" id="categories">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> تصفح حسب القسم</h2>
+            <span class="book-count-badge" id="visibleCount">جاري تحميل الكتب...</span>
+        </div>
+
+        <div class="categories-filter">
+            <button class="filter-btn active" onclick="filterBooks('all', event)"><i class="fa-solid fa-border-all"></i> جميع الأقسام</button>
+            <button class="filter-btn" onclick="filterBooks('literature', event)"><i class="fa-solid fa-feather-pointed"></i> الأدب والروايات</button>
+            <button class="filter-btn" onclick="filterBooks('tech', event)"><i class="fa-solid fa-code"></i> البرمجة والتكنولوجيا</button>
+            <button class="filter-btn" onclick="filterBooks('science', event)"><i class="fa-solid fa-flask"></i> العلوم والتاريخ</button>
+            <button class="filter-btn" onclick="filterBooks('self-help', event)"><i class="fa-solid fa-brain"></i> التنمية الذاتية</button>
+            <button class="filter-btn" onclick="filterBooks('kids', event)"><i class="fa-solid fa-child-reaching"></i> أدب الأطفال</button>
+            <button class="filter-btn" onclick="filterBooks('culture', event)"><i class="fa-solid fa-book-quran"></i> الفكر والثقافة</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>📚 كتابك الإلكتروني</h3>
+                <p>مكتبة رقمية عربية شاملة تهدف إلى تسهيل الوصول إلى المعرفة والثقافة مجاناً لكل القراء.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/hamzawi7899/"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>أقسام المكتبة</h3>
+                <p>• الأدب والروايات العالمية والعربية</p>
+                <p>• البرمجة وعلوم الحاسوب</p>
+                <p>• التنمية البشرية وتطوير الذات</p>
+            </div>
+            <div class="footer-col">
+                <h3>الدعم والمساعدة</h3>
+                <p>بريد: contact@book-library.com</p>
+                <p>الخدمة متاحة 24/7 للقراءة والتحميل</p>
+            </div>
+            <button class="btn-random" onclick="openRandomBook()">
+    <i class="fa-solid fa-dice"></i> اختر لي كتاباً!
+</button>
+            
+        </div>
+        <div class="copyright">
+            حقوق النشر والطباعة © 2026 كتابك الإلكتروني. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        const samplePdfUrl = "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+
+        const booksData = [
+            // --- 1. الأدب والروايات ---
+            { title: "ثلاثية غرناطة", author: "رضوى عاشور", category: "literature", catName: "الأدب والروايات", rating: 4.9, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHjV8JVFFun9dXgqUw9hoiQ89PWdeuiBbtDnPq0aJ7zXt7YIxQUKAD1KAWMTr7dBVcDui4518EO3g9r8JS7PHSHhUlEdj-HvM7Co1-K2Mj&s=10", pdf: samplePdfUrl },
+            { title: "أولاد حارتنا", author: "نجيب محفوظ", category: "literature", catName: "الأدب والروايات", rating: 4.8, img: "data:image/webp;base64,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", pdf: samplePdfUrl },
+            { title: "مائة عام من العزلة", author: "غابرييل غارثيا ماركيز", category: "literature", catName: "الأدب والروايات", rating: 4.9, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQkfXZ9LrlzsHJauiA7Q-rcTbVoCjnn8getgGsFKRTRnAUVt_tUiBww6azil6WYuOH_86dps_luM_SOX3F4ht2mrKT6-zejcgshapuHKqo&s=10", pdf: samplePdfUrl },
+            { title: "الجريمة والعقاب", author: "فيودور دوستويفسكي", category: "literature", catName: "الأدب والروايات", rating: 5.0, img: "https://upload.wikimedia.org/wikipedia/ar/thumb/9/92/%D8%BA%D9%84%D8%A7%D9%81_%D8%B1%D9%88%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9_%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%A8.jpg/330px-%D8%BA%D9%84%D8%A7%D9%81_%D8%B1%D9%88%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9_%D9%88%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%A8.jpg", pdf: samplePdfUrl },
+            { title: "الخيميائي", author: "باولو كويلو", category: "literature", catName: "الأدب والروايات", rating: 4.7, img: "data:image/jpeg;base64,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", pdf: samplePdfUrl },
+            { title: "في قلبي أنثى عبرية", author: "خولة حمدي", category: "literature", catName: "الأدب والروايات", rating: 4.6, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTke_LwIpi6zxIfqjCsJ6K9HrBT11sqDJu4qwPp4xLVQnjiThtCnmmASnrhN0kOrZVWVO5iAT2RUoKHjjZal9KrX_rj4rEzgiv-_BBTtFhz&s=10", pdf: samplePdfUrl },
+            { title: "عززازيل", author: "يوسف زيدان", category: "literature", catName: "الأدب والروايات", rating: 4.8, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKYuCporaFFfD13pymTBj2clem72P-jcdxRt8TQ4Tcq042vxnvBmf6fz8aJuubxkagbudX3wbBSCDHreTGz5zKoo-91pK8vr21J5FqY4HT3g&s=10", pdf: samplePdfUrl },
+
+            // --- 2. البرمجة والتكنولوجيا ---
+            { title: "Clean Code", author: "Robert C. Martin", category: "tech", catName: "البرمجة والتكنولوجيا", rating: 4.9, img: "data:image/webp;base64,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", pdf: samplePdfUrl },
+            { title: "JavaScript Eloquent", author: "Marijn Haverbeke", category: "tech", catName: "البرمجة والتكنولوجيا", rating: 4.8, img: "https://eloquentjavascript.net/img/cover.jpg", pdf: "https://eloquentjavascript.net/Eloquent_JavaScript.pdf" },
+            { title: "تعلم Python في 24 ساعة", author: "أحمد حسن", category: "tech", catName: "البرمجة والتكنولوجيا", rating: 4.7, img: "https://m.media-amazon.com/images/I/41RG5WsFZKL._SY445_SX342_FMwebp_.jpg", pdf: samplePdfUrl },
+            { title: "The Pragmatic Programmer", author: "Andrew Hunt", category: "tech", catName: "البرمجة والتكنولوجيا", rating: 5.0, img: "https://m.media-amazon.com/images/I/41IoRsF4SLL._SY445_SX342_FMwebp_.jpg", pdf: samplePdfUrl },
+            { title: "أساسيات الذكاء الاصطناعي", author: "د. طارق العلي", category: "tech", catName: "البرمجة والتكنولوجيا", rating: 4.8, img: "https://m.media-amazon.com/images/I/81mlHbRqvzL._AC_UY218_.jpg", pdf: samplePdfUrl },
+
+            // --- 3. العلوم والتاريخ ---
+            { title: "موجز تاريخ الزمن", author: "ستيفن هوكينج", category: "science", catName: "العلوم والتاريخ", rating: 4.9, img: "https://m.media-amazon.com/images/I/81XLad1j94L._AC_UY218_.jpg", pdf: samplePdfUrl },
+            { title: "العرب: بحث في تاريخهم", author: "أبرت حوراني", category: "science", catName: "العلوم والتاريخ", rating: 4.7, img: "https://m.media-amazon.com/images/I/81IgvwdEXIL._AC_UY327_FMwebp_QL65_.jpg", pdf: samplePdfUrl },
+            { title: "الكون", author: "كارل ساغان", category: "science", catName: "العلوم والتاريخ", rating: 5.0, img: "https://m.media-amazon.com/images/I/71SO8oPgYcL._AC_UY327_FMwebp_QL65_.jpg", pdf: samplePdfUrl },
+            { title: "سيرة العقل البشري", author: "د. أحمد زويل", category: "science", catName: "العلوم والتاريخ", rating: 4.8, img: "data:image/jpeg;base64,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", pdf: samplePdfUrl },
+
+            // --- 4. التنمية الذاتية ---
+            { title: "العادات الذرية", author: "جيمس كلير", category: "self-help", catName: "التنمية الذاتية", rating: 5.0, img: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQED8YXeILKHr3xh3XKEKkW4NSmvdBJt2tBrnOKon1ync83Ghdg", pdf: samplePdfUrl },
+            { title: "الأب الغني والأب الفقير", author: "روبرت كيوساكي", category: "self-help", catName: "التنمية الذاتية", rating: 4.8, img: "https://m.media-amazon.com/images/I/61LcxiOoruL._AC_UL320_.jpg", pdf: samplePdfUrl },
+            { title: "فن الإقناع والتاثير", author: "ديل كارنيجي", category: "self-help", catName: "التنمية الذاتية", rating: 4.9, img: "https://www.ktobati.com/sites/default/files/styles/medium/public/2025-03/306808838.png?itok=wC7YBbG3", pdf: samplePdfUrl },
+
+            // --- 5. أدب الأطفال ---
+            { title: "حكايات الأميرة الصغيرة", author: "منى محمود", category: "kids", catName: "أدب الأطفال", rating: 4.9, img: "https://images-eu.ssl-images-amazon.com/images/I/61lLXSJ-P6L._AC_UL165_SR165,165_.jpg", pdf: samplePdfUrl },
+            { title: "الأمير الصغير", author: "أنطوان دي سانت إكزوبيري", category: "kids", catName: "أدب الأطفال", rating: 5.0, img: "https://foulabook.com/storage/photo/80527.2019-06-01.1559418407.jpg", pdf: samplePdfUrl },
+
+            // --- 6. الفكر والثقافة ---
+            { title: "مقدمة ابن خلدون", author: "ابن خلدون", category: "culture", catName: "الفكر والثقافة", rating: 5.0, img: "https://m.media-amazon.com/images/I/51wFvmp2T5L._AC_UL320_.jpg", pdf: samplePdfUrl },
+            { title: "الوعي الثقافي", author: "محمد عابد الجابري", category: "culture", catName: "الفكر والثقافة", rating: 4.8, img: "https://www.noor-book.com/publice/covers_cache_webp/13/b/2/1/54ecf0840db214058254c92482b766d1.png.webp", pdf: samplePdfUrl },
+            { title: "فن الإقناع والتاثير", author: "ديل كارنيجي", category: "self-help", catName: "التنمية الذاتية", rating: 4.9, img: "https://www.ktobati.com/sites/default/files/styles/medium/public/2025-03/306808838.png?itok=wC7YBbG3", pdf: samplePdfUrl },
+          
+        ];
+
+
+        let currentCategory = 'all';
+
+        function renderBooks(data) {
+            const grid = document.getElementById('booksGrid');
+            const countBadge = document.getElementById('visibleCount');
+            grid.innerHTML = '';
+
+            countBadge.innerText = `عدد الكتب المعروضة: (${data.length})`;
+
+            if(data.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-muted);">لم يتم العثور على هذا الكتاب في القائمة حالياً.</div>`;
+                return;
+            }
+
+            data.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.innerHTML = `
+                    <img src="${book.img}" class="book-cover" alt="${book.title}" loading="lazy">
+                    <div class="book-info">
+                        <span class="book-badge">${book.catName}</span>
+                        <h3 class="book-title" title="${book.title}">${book.title}</h3>
+                        <p class="book-author"><i class="fa-solid fa-pen-nib"></i> ${book.author}</p>
+                        <div class="book-footer">
+                            <span class="book-rating"><i class="fa-solid fa-star"></i> ${book.rating}</span>
+                            <a href="${book.pdf}" target="_blank" class="btn-read"><i class="fa-solid fa-file-pdf"></i> قراءة / تحميل</a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterBooks(category, event) {
+            currentCategory = category;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if(event) event.currentTarget.classList.add('active');
+
+            applyFilterAndSearch();
+        }
+
+        function handleKeyPress(e) {
+            applyFilterAndSearch();
+            if (e.key === 'Enter') {
+                executeSearch();
+            }
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            const matches = booksData.filter(b => 
+                b.title.toLowerCase().includes(query.toLowerCase()) || 
+                b.author.toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (matches.length > 0) {
+                document.getElementById('booksGrid').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                const confirmExternal = confirm(`الكتاب "${query}" غير موجود حالياً في القائمة المباشرة. هل تريد البحث عنه وتحميله بصيغة PDF في صفحة جديدة؟`);
+                // if (confirmExternal) {
+                //     window.open(`https://www.google.com/search?q=كتاب+${encodeURIComponent(query)}+pdf+تحميل+قراءة`, '_blank');
+                // }
+            }
+        }
+
+        function applyFilterAndSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            const filtered = booksData.filter(book => {
+                const matchesCategory = (currentCategory === 'all' || book.category === currentCategory);
+                const matchesSearch = book.title.toLowerCase().includes(query) || 
+                                      book.author.toLowerCase().includes(query) || 
+                                      book.catName.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            renderBooks(filtered);
+        }
+
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            themeToggleBtn.innerHTML = newTheme === 'dark' 
+                ? '<i class="fa-solid fa-moon"></i>' 
+                : '<i class="fa-solid fa-sun"></i>';
+        });
+
+        window.onload = () => {
+            renderBooks(booksData);
+        };
+        // كود الجافاسكريبت
+function openRandomBook() {
+    const randomIndex = Math.floor(Math.random() * booksData.length);
+    const randomBook = booksData[randomIndex];
+    alert(`💡 نرشح لك اليوم قراءة: "${randomBook.title}" للكاتب ${randomBook.author}`);
+}
+        
+    </script>
+</body>
+</html>
